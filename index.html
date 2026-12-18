@@ -11378,9 +11378,190 @@
       .gem-msg-row { max-width: 94%; }
     }
 
+
+    /* ==========================================================================
+       37. POLISH v27: TRUE FLAT 2D TILES (ZOOMED-IN) -> AUTO ZOOM-OUT & 3D RISE
+           + COMPARATIVE 7-TIER THEME-UNIQUE 3D MAP COLORS (ALL 4 THEMES)
+       ========================================================================== */
+
+    /* --- TRUE FLAT 2D ORTHOGRAPHIC TILE STAGE (ZERO 3D TOP-VIEW LOOK) --- */
+    .map3d-viewport.is-2d-flat-mode {
+      perspective: none !important;
+      cursor: pointer !important;
+    }
+
+    .map3d-viewport.is-2d-flat-mode .map3d-scene-board {
+      transform-style: flat !important;
+      box-shadow: none !important;
+      padding: 14px;
+      border-width: 2.5px;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+
+    .map3d-viewport.is-2d-flat-mode .map3d-grid {
+      transform-style: flat !important;
+      gap: 7px;
+    }
+
+    .map3d-viewport.is-2d-flat-mode .map3d-cell {
+      transform-style: flat !important;
+    }
+
+    .map3d-viewport.is-2d-flat-mode .map3d-base-tile {
+      display: none !important;
+    }
+
+    .map3d-viewport.is-2d-flat-mode .map3d-tower {
+      inset: 0 !important;
+      transform: none !important;
+      transform-style: flat !important;
+      transition: none !important;
+    }
+
+    .map3d-viewport.is-2d-flat-mode .map3d-cell:hover .map3d-tower,
+    .map3d-viewport.is-2d-flat-mode .map3d-cell.is-selected .map3d-tower {
+      transform: none !important;
+    }
+
+    .map3d-viewport.is-2d-flat-mode .m3d-front,
+    .map3d-viewport.is-2d-flat-mode .m3d-back,
+    .map3d-viewport.is-2d-flat-mode .m3d-left,
+    .map3d-viewport.is-2d-flat-mode .m3d-right {
+      display: none !important;
+    }
+
+    .map3d-viewport.is-2d-flat-mode .m3d-top {
+      width: 36px !important;
+      height: 36px !important;
+      transform: none !important;
+      box-shadow: none !important;
+      background: var(--tw-2d-bg, #10b981) !important;
+      color: var(--tw-2d-txt, #022c22) !important;
+      border: 2px solid var(--tw-2d-border, #064e3b) !important;
+      border-radius: var(--tw-2d-rad, 4px);
+      transition: transform 0.12s ease, filter 0.12s ease !important;
+    }
+
+    .map3d-viewport.is-2d-flat-mode .map3d-cell:hover .m3d-top {
+      filter: brightness(1.12);
+      transform: scale(1.06) !important;
+      z-index: 4;
+    }
+
+    .map3d-viewport.is-2d-flat-mode .map3d-cell.is-zero .m3d-top {
+      background: var(--tw-2d-zero-bg, rgba(16, 185, 129, 0.2)) !important;
+      color: var(--tw-2d-zero-txt, #6ee7b7) !important;
+      border: 1.5px dashed var(--tw-2d-zero-border, rgba(16, 185, 129, 0.5)) !important;
+    }
+
+    .map3d-viewport.is-2d-flat-mode .map3d-cell.is-selected .m3d-top {
+      outline: 2.5px solid var(--accent-primary);
+      outline-offset: 1px;
+      box-shadow: none !important;
+    }
+
+    /* --- PRE-RISE 3D SNAP FRAME (1 FRAME AT 0PX HEIGHT BEFORE SMOOTH EXTRUSION) --- */
+    .map3d-scene-board.is-2d-pre-rise {
+      transition: none !important;
+    }
+
+    .map3d-scene-board.is-2d-pre-rise .m3d-top {
+      transform: translateZ(0px) !important;
+      background: var(--tw-2d-bg, #10b981) !important;
+      color: var(--tw-2d-txt, #022c22) !important;
+      border-color: var(--tw-2d-border, #064e3b) !important;
+      box-shadow: none !important;
+      transition: none !important;
+    }
+
+    .map3d-scene-board.is-2d-pre-rise .map3d-cell.is-zero .m3d-top {
+      background: var(--tw-2d-zero-bg, rgba(16, 185, 129, 0.2)) !important;
+      color: var(--tw-2d-zero-txt, #6ee7b7) !important;
+      border-color: var(--tw-2d-zero-border, rgba(16, 185, 129, 0.5)) !important;
+    }
+
+    .map3d-scene-board.is-2d-pre-rise .m3d-front,
+    .map3d-scene-board.is-2d-pre-rise .m3d-back {
+      height: 0px !important;
+      opacity: 0 !important;
+      transition: none !important;
+    }
+
+    .map3d-scene-board.is-2d-pre-rise .m3d-left,
+    .map3d-scene-board.is-2d-pre-rise .m3d-right {
+      width: 0px !important;
+      opacity: 0 !important;
+      transition: none !important;
+    }
+
+    /* --- SMOOTH AUTO-ZOOM-OUT + TILT + STAGGERED 3D BAR EXTRUSION --- */
+    .map3d-scene-board.is-intro-anim {
+      transition: transform 2.05s cubic-bezier(0.2, 0.85, 0.2, 1) !important;
+      will-change: transform;
+    }
+
+    .map3d-scene-board.is-intro-anim .m3d-top {
+      transition:
+        transform 1.4s cubic-bezier(0.2, 0.85, 0.2, 1) var(--tw-delay, 0ms),
+        background-color 1.15s ease var(--tw-delay, 0ms),
+        color 0.9s ease var(--tw-delay, 0ms),
+        border-color 0.9s ease var(--tw-delay, 0ms);
+    }
+
+    .map3d-scene-board.is-intro-anim .m3d-front,
+    .map3d-scene-board.is-intro-anim .m3d-back {
+      transition:
+        height 1.4s cubic-bezier(0.2, 0.85, 0.2, 1) var(--tw-delay, 0ms),
+        opacity 0.65s ease var(--tw-delay, 0ms);
+    }
+
+    .map3d-scene-board.is-intro-anim .m3d-left,
+    .map3d-scene-board.is-intro-anim .m3d-right {
+      transition:
+        width 1.4s cubic-bezier(0.2, 0.85, 0.2, 1) var(--tw-delay, 0ms),
+        opacity 0.65s ease var(--tw-delay, 0ms);
+    }
+
+    .map3d-mode-btn.is-2d-ready {
+      background: var(--accent-primary) !important;
+      color: var(--btn-primary-text) !important;
+      border-color: var(--border) !important;
+    }
+
+    .map3d-2d-cta-pill {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 22;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-primary);
+      color: var(--btn-primary-text);
+      border: 2px solid var(--border);
+      font-size: 0.64rem;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      pointer-events: none;
+      display: none;
+      box-shadow: var(--card-shadow);
+    }
+
+    .map3d-viewport.is-2d-flat-mode .map3d-2d-cta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    [data-theme="brutalist-light"] .map3d-2d-cta-pill,
+    [data-theme="brutalist-pop-2"] .map3d-2d-cta-pill,
+    [data-theme="manga-ink"] .map3d-2d-cta-pill {
+      border-radius: 0px;
+    }
 </style>
 </head>
 <body data-theme="obsidian">
+
 
   <!-- TOP DOCK DROP ZONE (VISIBLE ONLY WHILE DRAGGING ENTIRE TOOLBAR) -->
   <div id="toolbarDockTopZone" class="toolbar-dock-zone dock-top" data-dock-target="top">
@@ -13179,7 +13360,8 @@
         </div>
 
         <div class="map3d-controls-group">
-          <button type="button" id="map3dColorModeBtn" class="btn" style="padding:4px 9px; font-size:0.66rem; min-height:26px;" onclick="toggleChapter3DMapColorMode()" title="Switch tower colors between Strength Tier &amp; Subject">🎨 COLOR: STRENGTH</button>
+          <button type="button" id="map3dViewModeBtn" class="btn map3d-mode-btn is-2d-ready" style="padding:4px 9px; font-size:0.66rem; min-height:26px;" onclick="toggleChapter3DMap2DMode()" title="Switch between zoomed-in flat 2D Tiles and 3D Bars">🧊 RISE TO 3D</button>
+          <button type="button" id="map3dColorModeBtn" class="btn" style="padding:4px 9px; font-size:0.66rem; min-height:26px;" onclick="toggleChapter3DMapColorMode()" title="Switch tower colors between Comparative Strength &amp; Subject">🎨 COLOR: RELATIVE</button>
           <label class="map3d-angle-pill" title="Adjust 3D camera tilt">
             <span>TILT</span>
             <input type="range" id="map3dTiltSlider" min="25" max="72" value="54" oninput="onChapter3DMapSlider()" />
@@ -13194,7 +13376,8 @@
 
       <div class="map3d-body-split">
         <div class="map3d-viewport" id="map3dViewport">
-          <div class="map3d-drag-hint">🖱️ DRAG TO ORBIT • SCROLL TO ZOOM • TAP ANY 3D TOWER</div>
+          <div class="map3d-drag-hint" id="map3dDragHint">📐 2D TILES VIEW • CLICK ANYWHERE TO ZOOM OUT &amp; RISE INTO 3D</div>
+          <div class="map3d-2d-cta-pill">👆 CLICK TO RISE INTO 3D</div>
           <div class="map3d-scene-board" id="map3dSceneBoard">
             <div class="map3d-grid" id="map3dGrid"></div>
           </div>
@@ -13317,9 +13500,9 @@
         </div>
         <div class="gem-header-controls">
           <select id="gemModelSelect" class="theme-select gem-model-select" onchange="onGeminiModelChange(this.value)" title="Switch Gemini model directly inside chat">
-            <option value="gemini-2.5-flash-lite">⚡ 2.5 Flash-Lite (Free Max)</option>
-            <option value="gemini-2.5-flash">🧠 2.5 Flash (Deep Doubt)</option>
-            <option value="gemini-2.0-flash">🚀 2.0 Flash (Fast Alt)</option>
+            <option value="gemini-3.5-flash-lite">⚡ 3.5 Flash-Lite (Free Recommended)</option>
+            <option value="gemini-3.5-flash">🧠 3.5 Flash (Deep Doubt)</option>
+            <option value="gemini-2.5-flash">🚀 2.5 Flash (Alt)</option>
           </select>
           <button type="button" id="gemContextToggleBtn" class="btn gem-ctrl-btn gem-ctx-btn is-on" onclick="toggleGeminiContextLink()" title="ON: Sends compact ~350-token NEETrack summary • OFF: Saves tokens for pure NCERT doubts">📊 CONTEXT: ON</button>
           <button type="button" id="gemAutoVoiceBtn" class="btn gem-ctrl-btn gem-voice-auto-btn" onclick="toggleGeminiAutoSpeak()" title="Auto-speak Gemini replies aloud like a voice message">🔇 VOICE: OFF</button>
@@ -28059,6 +28242,7 @@
       if (map3dModalEl && map3dModalEl.classList.contains('active') && typeof renderChapter3DMap === 'function') {
         renderChapter3DMap();
       }
+
       playSound('click');
       saveState();
     };
@@ -29467,7 +29651,7 @@
         { id: 'vault', icon: '💾', title: 'Backup & Restore JSON Vault', sub: 'ACTION • Export / Import JSON', action: 'vault' },
         { id: 'profile-name', icon: '👤', title: 'Edit Your Display Name', sub: 'PROFILE • Hinglish Notifications Name', action: 'edit-name' },
         { id: 'gemini-ai', icon: '✨', title: 'Gemini AI Study Chat (Pics, Voice & App Actions)', sub: 'AI COMPANION • Free API Key • Model & Context Switcher', action: 'gemini-ai' },
-        { id: 'chap-3d-map', icon: '🧊', title: '3D Chapter Strength Map (Tests & Accuracy)', sub: '3D VISUAL • All Chapters Spread by Test Strength & 0% Incomplete', action: 'chap-3d-map' },
+        { id: 'chap-3d-map', icon: '🧊', title: '3D Chapter Strength Map (Tests & Accuracy)', sub: '3D VISUAL • Comparative Multi-Color Tiers • 2D Tiles → 3D Rise', action: 'chap-3d-map' },
         { id: 'plan-chap', icon: '🎬', title: 'Plan Pending Chapters (Subject-Wise Picker)', sub: 'TO-DO • Jump to Chapter → Blink Lectures → Enter', action: 'plan-chap' },
         { id: 'day-wrapup', icon: '🌙', title: 'Compact Day Wrap-Up Summary', sub: 'DAILY • Study Hours, Study Box, Habits & Rollover', action: 'day-wrapup' },
         { id: 'copy-json', icon: '📋', title: 'Generate & Copy Backup JSON Now (Alt+B)', sub: 'BACKUP • Instant Clipboard Copy', action: 'copy-json' },
@@ -31207,41 +31391,65 @@
       });
     })();
 
-    // --- C. 3D CHAPTER STRENGTH MAP ENGINE (ALL CHAPTERS • TESTS & RIGHT/WRONG ACCURACY) ---
+    // --- C. 3D CHAPTER STRENGTH MAP ENGINE (COMPARATIVE 7-TIER THEME PALETTES + TRUE 2D TILES -> 3D RISE) ---
     let map3dSubjectFilter = 'ALL';
     let map3dColorMode = 'STRENGTH';
     let map3dSelectedChId = null;
     let map3dCamRx = 54;
     let map3dCamRz = -30;
     let map3dCamScale = 0.94;
+    let map3dIs2DMode = true;
+    let map3dLastRelRange = null;
 
+    // 4 Theme-Unique 7-Tier Comparative Palettes (Index 0 = Weakest/Alert -> Index 6 = Strongest/Top)
+    // Plus dedicated flat 2D tile colors per theme so 2D mode looks crisp and cohesive in every theme
     function getChapter3DMapThemePalette(themeKey) {
       const palettes = {
         'obsidian': {
-          master: '#10b981', strong: '#38bdf8', mid: '#facc15', weak: '#fb7185', zero: '#475569',
-          bio: '#10b981', chem: '#38bdf8', phy: '#facc15',
-          topText: '#020617', zeroBg: 'rgba(51, 65, 85, 0.34)'
+          // Stealth AMOLED: Neon Alert Rose -> Plasma Orange -> Cyber Gold -> Laser Violet -> Neon Indigo -> Electric Cyan -> Neon Emerald
+          tiers: ['#ff2a6d', '#fb923c', '#facc15', '#c084fc', '#6366f1', '#00d9f5', '#00f5a0'],
+          tierText: ['#ffffff', '#020617', '#020617', '#020617', '#ffffff', '#020617', '#020617'],
+          zero: '#334155',
+          bio: '#00f5a0', chem: '#00d9f5', phy: '#facc15',
+          topText: '#020617', zeroBg: 'rgba(51, 65, 85, 0.34)',
+          tile2dBg: '#10b981', tile2dTxt: '#022c22', tile2dBorder: '#34d399', tile2dRad: '5px',
+          tile2dZeroBg: 'rgba(16, 185, 129, 0.16)', tile2dZeroTxt: '#6ee7b7', tile2dZeroBorder: 'rgba(52, 211, 153, 0.45)'
         },
         'brutalist-light': {
-          master: '#00d664', strong: '#5e17eb', mid: '#ff9f1c', weak: '#ff2a6d', zero: '#94a3b8',
-          bio: '#00d664', chem: '#0284c7', phy: '#ff7b00',
-          topText: '#000000', zeroBg: '#e2e8f0'
+          // Neo-Brutalist Pop Light: Brutalist Red -> Hot Magenta -> Tangerine -> Pop Yellow -> Electric Purple -> Sky Pop -> Pop Emerald
+          tiers: ['#d50000', '#ff4081', '#ff9100', '#ffd600', '#651fff', '#00b0ff', '#00c853'],
+          tierText: ['#ffffff', '#000000', '#000000', '#000000', '#ffffff', '#000000', '#000000'],
+          zero: '#94a3b8',
+          bio: '#00c853', chem: '#00b0ff', phy: '#ff7b00',
+          topText: '#000000', zeroBg: '#e2e8f0',
+          tile2dBg: '#00e676', tile2dTxt: '#000000', tile2dBorder: '#000000', tile2dRad: '0px',
+          tile2dZeroBg: '#d1fae5', tile2dZeroTxt: '#065f46', tile2dZeroBorder: '#000000'
         },
         'brutalist-pop-2': {
-          master: '#00a372', strong: '#2e47e0', mid: '#e88700', weak: '#d61355', zero: '#a89276',
-          bio: '#00a372', chem: '#2e47e0', phy: '#e88700',
-          topText: '#12101a', zeroBg: '#e5d4bc'
+          // Neo-Brutalist Pop 2.0: Vintage Carmine -> Terracotta -> Burnt Ochre -> Antique Gold -> Vintage Indigo -> Petrol Blue -> Deep Jade
+          tiers: ['#be123c', '#c2410c', '#d97706', '#a18c1f', '#4a47a3', '#1d6f8a', '#0d7a5f'],
+          tierText: ['#fffaf2', '#fffaf2', '#12101a', '#12101a', '#fffaf2', '#fffaf2', '#fffaf2'],
+          zero: '#a89276',
+          bio: '#0d7a5f', chem: '#1d6f8a', phy: '#d97706',
+          topText: '#12101a', zeroBg: '#e5d4bc',
+          tile2dBg: '#2bb88a', tile2dTxt: '#12101a', tile2dBorder: '#12101a', tile2dRad: '0px',
+          tile2dZeroBg: '#c5efe4', tile2dZeroTxt: '#064e3b', tile2dZeroBorder: '#12101a'
         },
         'manga-ink': {
-          master: '#0a0a0c', strong: '#3f3f46', mid: '#f5b700', weak: '#e60026', zero: '#a1a1aa',
+          // Manga Ink & Screentone: Alert Crimson -> Vermilion -> Manga Ochre -> Halftone Silver -> Steel -> Dark Slate -> Pitch Sumi Ink
+          tiers: ['#e60026', '#ea580c', '#f5b700', '#94a3b8', '#475569', '#27272a', '#0a0a0c'],
+          tierText: ['#ffffff', '#ffffff', '#0a0a0c', '#0a0a0c', '#ffffff', '#ffffff', '#ffffff'],
+          zero: '#c7c3b8',
           bio: '#0a0a0c', chem: '#334155', phy: '#e60026',
-          topText: '#0a0a0c', zeroBg: '#ebe8df'
+          topText: '#0a0a0c', zeroBg: '#ebe8df',
+          tile2dBg: '#16a34a', tile2dTxt: '#ffffff', tile2dBorder: '#0a0a0c', tile2dRad: '0px',
+          tile2dZeroBg: '#dcfce7', tile2dZeroTxt: '#14532d', tile2dZeroBorder: '#0a0a0c'
         }
       };
       return palettes[themeKey] || palettes['obsidian'];
     }
 
-    function computeChapterStrengthMetrics(ch) {
+    function computeRawChapterStrength(ch) {
       const isCompleted3of3 = !!(ch.lec && ch.ncert && ch.pyq);
       const subCount = (ch.lec ? 1 : 0) + (ch.ncert ? 1 : 0) + (ch.pyq ? 1 : 0);
       const tests = Array.isArray(ch.tests) ? ch.tests : [];
@@ -31266,55 +31474,113 @@
         accuracyPct = Math.max(0, Math.min(100, (scoreSum / maxSum) * 100));
       }
 
-      // Incomplete chapters OR chapters with 0 tests stay strictly at 0% baseline
       let strengthPct = 0;
-      let reasonTag = '';
+      let baseReason = '';
       if (!isCompleted3of3) {
         strengthPct = 0;
-        reasonTag = `INCOMPLETE (${subCount}/3)`;
+        baseReason = `INCOMPLETE (${subCount}/3)`;
       } else if (testCount === 0 || accuracyPct === null) {
         strengthPct = 0;
-        reasonTag = 'DONE (3/3) • 0 TESTS';
+        baseReason = 'DONE (3/3) • 0 TESTS';
       } else {
         const volumeScore = Math.min(100, (Math.min(testCount, 3) / 3) * 50 + (Math.min(totalQ, 120) / 120) * 50);
         strengthPct = Math.max(6, Math.min(100, Math.round(accuracyPct * 0.72 + volumeScore * 0.28)));
-        reasonTag = strengthPct >= 85 ? '👑 MASTER'
-          : (strengthPct >= 65 ? '💪 STRONG'
-            : (strengthPct >= 40 ? '⚡ MODERATE' : '🔥 NEEDS WORK'));
       }
 
+      return {
+        isCompleted3of3, subCount, testCount, totalQ, correct, wrong, unattempted, attempted,
+        accuracyPct, strengthPct, baseReason
+      };
+    }
+
+    function computeChapterStrengthMetrics(ch, relRange = null) {
+      const raw = computeRawChapterStrength(ch);
       const themePal = getChapter3DMapThemePalette(state.theme);
-      const strengthColor = strengthPct === 0
-        ? themePal.zero
-        : (strengthPct >= 85 ? themePal.master
-          : (strengthPct >= 65 ? themePal.strong
-            : (strengthPct >= 40 ? themePal.mid : themePal.weak)));
+      const tiers = themePal.tiers;
+      const tierText = themePal.tierText;
+      const tierLabels = ['🔥 WEAKEST', '⚠️ LOW', '📉 BELOW AVG', '⚡ MID', '📈 GOOD', '💪 STRONG', '👑 TOP TIER'];
+
+      let tierIdx = -1;
+      let strengthColor = themePal.zero;
+      let topTextColor = themePal.topText;
+      let reasonTag = raw.baseReason;
+
+      if (raw.strengthPct > 0) {
+        let norm;
+        if (relRange && relRange.count >= 2 && relRange.max > relRange.min) {
+          // Comparative relative scaling: weakest chapter in set -> Tier 0 (Alert Red), strongest -> Tier 6 (Top Mastery)
+          norm = (raw.strengthPct - relRange.min) / (relRange.max - relRange.min);
+        } else {
+          // Single tested chapter or all identical: fallback to absolute position
+          norm = Math.max(0, Math.min(1, (raw.strengthPct - 35) / 65));
+        }
+        tierIdx = Math.max(0, Math.min(6, Math.round(norm * 6)));
+        strengthColor = tiers[tierIdx];
+        topTextColor = tierText[tierIdx] || themePal.topText;
+        const relSuffix = (relRange && relRange.count >= 2 && relRange.max > relRange.min) ? ' (REL)' : '';
+        reasonTag = `${tierLabels[tierIdx]}${relSuffix}`;
+      }
 
       const subjectColor = ch.subject === 'BIOLOGY'
         ? themePal.bio
         : (ch.subject === 'CHEMISTRY' ? themePal.chem : themePal.phy);
 
-      const topTextColor = (state.theme === 'manga-ink' && strengthPct >= 65)
-        ? '#ffffff'
-        : themePal.topText;
+      if (map3dColorMode === 'SUBJECT' && raw.strengthPct > 0 && state.theme === 'manga-ink') {
+        topTextColor = '#ffffff';
+      }
 
       return {
-        isCompleted3of3,
-        subCount,
-        testCount,
-        totalQ,
-        correct,
-        wrong,
-        unattempted,
-        attempted,
-        accuracyPct,
-        strengthPct,
+        ...raw,
+        tierIdx,
         reasonTag,
         strengthColor,
         subjectColor,
         topTextColor,
-        zeroBg: themePal.zeroBg
+        zeroBg: themePal.zeroBg,
+        themePal
       };
+    }
+
+    function computeMap3DAutoScales() {
+      const vp = document.getElementById('map3dViewport');
+      const gridEl = document.getElementById('map3dGrid');
+      const cols = parseInt((gridEl && gridEl.style.getPropertyValue('--m3d-cols')) || '10', 10) || 10;
+      const cellCount = (gridEl && gridEl.children.length) || 1;
+      const rows = Math.max(1, Math.ceil(cellCount / cols));
+
+      const vpW = (vp && vp.clientWidth) || 740;
+      const vpH = (vp && vp.clientHeight) || 420;
+
+      // Natural board dimensions in 2D vs 3D
+      const board2DW = cols * 36 + Math.max(0, cols - 1) * 7 + 34;
+      const board2DH = rows * 36 + Math.max(0, rows - 1) * 7 + 34;
+      // Zoomed-in 2D tile scale: comfortably large & zoomed in, ready to zoom out into 3D
+      const fit2D = Math.min((vpW - 28) / board2DW, (vpH - 42) / board2DH);
+      const zoomIn2DScale = +Math.max(1.06, Math.min(1.52, fit2D * 1.18)).toFixed(2);
+
+      // Projected bounding box at rotateX(54deg) rotateZ(-30deg) + tallest tower (116px)
+      const board3DW = cols * 36 + Math.max(0, cols - 1) * 10 + 40;
+      const board3DH = rows * 36 + Math.max(0, rows - 1) * 10 + 40;
+      const cos30 = 0.866, sin30 = 0.5, cos54 = 0.588;
+      const projW = board3DW * cos30 + board3DH * sin30 + 24;
+      const projH = (board3DW * sin30 + board3DH * cos30) * cos54 + 124;
+      const fit3DScale = +Math.max(0.56, Math.min(1.12, Math.min((vpW - 36) / projW, (vpH - 48) / projH))).toFixed(2);
+
+      return { zoomIn2DScale, fit3DScale };
+    }
+
+    function syncChapter3DMapModeUI() {
+      const btn = document.getElementById('map3dViewModeBtn');
+      const hint = document.getElementById('map3dDragHint');
+      if (btn) {
+        btn.classList.toggle('is-2d-ready', map3dIs2DMode);
+        btn.textContent = map3dIs2DMode ? '🧊 RISE TO 3D' : '📐 BACK TO 2D';
+      }
+      if (hint) {
+        hint.textContent = map3dIs2DMode
+          ? '📐 FLAT 2D TILES (ZOOMED IN) • CLICK TILES OR SAME SUBJECT TAB TO RISE INTO 3D'
+          : '🖱️ DRAG TO ORBIT • SCROLL TO ZOOM • TAP ANY 3D TOWER';
+      }
     }
 
     function applyChapter3DMapCamera() {
@@ -31337,11 +31603,99 @@
       if (map3dIntroStartTimer) { clearTimeout(map3dIntroStartTimer); map3dIntroStartTimer = null; }
       if (map3dIntroEndTimer) { clearTimeout(map3dIntroEndTimer); map3dIntroEndTimer = null; }
       const board = document.getElementById('map3dSceneBoard');
-      if (board) board.classList.remove('is-intro-snap', 'is-intro-anim');
+      if (board) board.classList.remove('is-intro-snap', 'is-2d-pre-rise', 'is-intro-anim');
     }
+
+    function enterChapter3DMap2DFlatStage() {
+      cancelChapter3DMapIntro();
+      const vp = document.getElementById('map3dViewport');
+      const board = document.getElementById('map3dSceneBoard');
+      map3dIs2DMode = true;
+      if (vp) vp.classList.add('is-2d-flat-mode');
+      if (board) board.classList.add('is-intro-snap');
+
+      renderChapter3DMap();
+      const { zoomIn2DScale } = computeMap3DAutoScales();
+      map3dCamRx = 0;
+      map3dCamRz = 0;
+      map3dCamScale = zoomIn2DScale;
+      applyChapter3DMapCamera();
+      syncChapter3DMapModeUI();
+
+      if (board) {
+        void board.offsetWidth;
+        board.classList.remove('is-intro-snap');
+      }
+    }
+
+    function triggerChapter3DMapRiseTo3D() {
+      cancelChapter3DMapIntro();
+      const vp = document.getElementById('map3dViewport');
+      const board = document.getElementById('map3dSceneBoard');
+      if (!vp || !board) return;
+
+      const reducedMotion = document.body.classList.contains('battery-saver-mode')
+        || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      const { zoomIn2DScale, fit3DScale } = computeMap3DAutoScales();
+
+      map3dIs2DMode = false;
+      syncChapter3DMapModeUI();
+
+      if (reducedMotion) {
+        vp.classList.remove('is-2d-flat-mode');
+        map3dCamRx = 54;
+        map3dCamRz = -30;
+        map3dCamScale = fit3DScale;
+        applyChapter3DMapCamera();
+        return;
+      }
+
+      // Snap cleanly from orthographic 2D -> 3D pre-rise at exact same zoomed-in flat pose (0px bar height)
+      board.classList.add('is-2d-pre-rise');
+      vp.classList.remove('is-2d-flat-mode');
+      map3dCamRx = 0;
+      map3dCamRz = 0;
+      map3dCamScale = zoomIn2DScale;
+      applyChapter3DMapCamera();
+      void board.offsetWidth;
+
+      // Next frame: smoothly zoom out to auto-fitted scale, tilt to 3D, and extrude staggered 3D bars!
+      map3dIntroStartTimer = setTimeout(() => {
+        map3dIntroStartTimer = null;
+        board.classList.add('is-intro-anim');
+        requestAnimationFrame(() => {
+          board.classList.remove('is-2d-pre-rise');
+          map3dCamRx = 54;
+          map3dCamRz = -30;
+          map3dCamScale = fit3DScale;
+          applyChapter3DMapCamera();
+        });
+        map3dIntroEndTimer = setTimeout(() => {
+          map3dIntroEndTimer = null;
+          board.classList.remove('is-intro-anim');
+        }, 2350);
+      }, 30);
+    }
+
+    window.toggleChapter3DMap2DMode = function() {
+      playSound('click');
+      if (map3dIs2DMode) {
+        triggerChapter3DMapRiseTo3D();
+      } else {
+        enterChapter3DMap2DFlatStage();
+      }
+    };
 
     window.onChapter3DMapSlider = function() {
       cancelChapter3DMapIntro();
+      if (map3dIs2DMode) {
+        map3dIs2DMode = false;
+        const vp = document.getElementById('map3dViewport');
+        if (vp) vp.classList.remove('is-2d-flat-mode');
+        const { fit3DScale } = computeMap3DAutoScales();
+        map3dCamScale = fit3DScale;
+        syncChapter3DMapModeUI();
+      }
       const tiltEl = document.getElementById('map3dTiltSlider');
       const rotEl = document.getElementById('map3dRotSlider');
       if (tiltEl) map3dCamRx = parseFloat(tiltEl.value) || 54;
@@ -31352,26 +31706,45 @@
     window.resetChapter3DMapCamera = function() {
       cancelChapter3DMapIntro();
       playSound('click');
+      const vp = document.getElementById('map3dViewport');
+      if (vp) vp.classList.remove('is-2d-flat-mode');
+      map3dIs2DMode = false;
+      const { fit3DScale } = computeMap3DAutoScales();
       map3dCamRx = 54;
       map3dCamRz = -30;
-      map3dCamScale = 0.94;
+      map3dCamScale = fit3DScale;
       applyChapter3DMapCamera();
+      syncChapter3DMapModeUI();
     };
 
     window.setChapter3DMapSubject = function(subj) {
-      map3dSubjectFilter = subj || 'ALL';
+      const nextSubj = subj || 'ALL';
+      const isSameSubj = (nextSubj === map3dSubjectFilter);
       playSound('click');
+
+      // Same subject pressed again: if in 2D -> rise into 3D! If already in 3D -> reset back to flat 2D tiles!
+      if (isSameSubj) {
+        if (map3dIs2DMode) {
+          triggerChapter3DMapRiseTo3D();
+        } else {
+          enterChapter3DMap2DFlatStage();
+        }
+        return;
+      }
+
+      // Subject changed -> always show fresh zoomed-in 2D tiles for the new subject
+      map3dSubjectFilter = nextSubj;
       document.querySelectorAll('#map3dSubjectTabs .tab-btn').forEach(b => {
         b.classList.toggle('active', b.getAttribute('data-m3d-subj') === map3dSubjectFilter);
       });
-      renderChapter3DMap();
+      enterChapter3DMap2DFlatStage();
     };
 
     window.toggleChapter3DMapColorMode = function() {
       map3dColorMode = map3dColorMode === 'STRENGTH' ? 'SUBJECT' : 'STRENGTH';
       playSound('click');
       const btn = document.getElementById('map3dColorModeBtn');
-      if (btn) btn.textContent = map3dColorMode === 'STRENGTH' ? '🎨 COLOR: STRENGTH' : '🎨 COLOR: SUBJECT';
+      if (btn) btn.textContent = map3dColorMode === 'STRENGTH' ? '🎨 COLOR: RELATIVE' : '🎨 COLOR: SUBJECT';
       renderChapter3DMap();
     };
 
@@ -31379,7 +31752,7 @@
       const ins = document.getElementById('map3dInspector');
       if (!ins) return;
       if (!ch || !metrics) {
-        ins.innerHTML = `<div style="text-align:center; color:var(--text-muted); padding:24px 8px; font-size:0.78rem;">Tap any 3D chapter block to inspect its test strength, right/wrong questions &amp; jump straight to it!</div>`;
+        ins.innerHTML = `<div style="text-align:center; color:var(--text-muted); padding:24px 8px; font-size:0.78rem;">Tap any chapter tile or 3D block to inspect its comparative strength, right/wrong questions &amp; jump straight to it!</div>`;
         return;
       }
       const subjCls = ch.subject === 'BIOLOGY' ? 'badge-bio' : (ch.subject === 'CHEMISTRY' ? 'badge-chem' : 'badge-phy');
@@ -31445,14 +31818,25 @@
       if (!gridEl) return;
 
       const list = state.chapters.filter(c => map3dSubjectFilter === 'ALL' || c.subject === map3dSubjectFilter);
-      const metricsList = list.map(ch => ({ ch, m: computeChapterStrengthMetrics(ch) }));
 
-      let rankedCount = 0, sumStrength = 0, strongCount = 0;
-      for (let i = 0; i < metricsList.length; i++) {
-        const s = metricsList[i].m.strengthPct;
-        if (s > 0) { rankedCount++; sumStrength += s; }
+      // Pass 1: Compute comparative min..max range across ranked/tested chapters in the active set
+      const rawList = list.map(ch => ({ ch, raw: computeRawChapterStrength(ch) }));
+      let minS = Infinity, maxS = -Infinity, rankedCount = 0, sumStrength = 0, strongCount = 0;
+      for (let i = 0; i < rawList.length; i++) {
+        const s = rawList[i].raw.strengthPct;
+        if (s > 0) {
+          rankedCount++;
+          sumStrength += s;
+          if (s < minS) minS = s;
+          if (s > maxS) maxS = s;
+        }
         if (s >= 65) strongCount++;
       }
+      const relRange = rankedCount > 0 ? { min: minS, max: maxS, count: rankedCount } : null;
+      map3dLastRelRange = relRange;
+
+      // Pass 2: Assign theme-unique comparative 7-tier colors
+      const metricsList = list.map(ch => ({ ch, m: computeChapterStrengthMetrics(ch, relRange) }));
 
       const elTot = document.getElementById('map3dSumTotal');
       const elRnk = document.getElementById('map3dSumRanked');
@@ -31472,6 +31856,17 @@
       }
 
       const themePal = getChapter3DMapThemePalette(state.theme);
+      const boardEl = document.getElementById('map3dSceneBoard');
+      if (boardEl) {
+        boardEl.style.setProperty('--tw-2d-bg', themePal.tile2dBg);
+        boardEl.style.setProperty('--tw-2d-txt', themePal.tile2dTxt);
+        boardEl.style.setProperty('--tw-2d-border', themePal.tile2dBorder);
+        boardEl.style.setProperty('--tw-2d-rad', themePal.tile2dRad);
+        boardEl.style.setProperty('--tw-2d-zero-bg', themePal.tile2dZeroBg);
+        boardEl.style.setProperty('--tw-2d-zero-txt', themePal.tile2dZeroTxt);
+        boardEl.style.setProperty('--tw-2d-zero-border', themePal.tile2dZeroBorder);
+      }
+
       const legendEl = document.getElementById('map3dLegendChips');
       if (legendEl) {
         if (map3dColorMode === 'SUBJECT') {
@@ -31479,28 +31874,34 @@
             <span><i class="map3d-dot" style="background:${themePal.bio};"></i>BIO</span>
             <span><i class="map3d-dot" style="background:${themePal.chem};"></i>CHEM</span>
             <span><i class="map3d-dot" style="background:${themePal.phy};"></i>PHY</span>
-            <span><i class="map3d-dot" style="background:${themePal.zero};"></i>0% INCOMPLETE / UNTESTED</span>
+            <span><i class="map3d-dot" style="background:${themePal.zero};"></i>0% UNTESTED</span>
           `;
         } else {
+          const tiers = themePal.tiers;
+          const hasSpread = !!(relRange && relRange.count >= 2 && relRange.max > relRange.min);
+          const topLbl = hasSpread ? `TOP (${relRange.max}%)` : 'TOP';
+          const lowLbl = hasSpread ? `WEAKEST (${relRange.min}%)` : 'WEAKEST';
+          const dotsStrip = tiers.slice().reverse().map((c, idx) => {
+            const lbl = idx === 0 ? topLbl : (idx === 6 ? lowLbl : '');
+            return `<span><i class="map3d-dot" style="background:${c};"></i>${lbl}</span>`;
+          }).join('');
           legendEl.innerHTML = `
-            <span><i class="map3d-dot" style="background:${themePal.master};"></i>85%+ MASTER</span>
-            <span><i class="map3d-dot" style="background:${themePal.strong};"></i>65–84% STRONG</span>
-            <span><i class="map3d-dot" style="background:${themePal.mid};"></i>40–64% MID</span>
-            <span><i class="map3d-dot" style="background:${themePal.weak};"></i>1–39% WEAK</span>
-            <span><i class="map3d-dot" style="background:${themePal.zero};"></i>0% INCOMPLETE / UNTESTED</span>
+            ${dotsStrip}
+            <span><i class="map3d-dot" style="background:${themePal.zero};"></i>0% UNTESTED</span>
           `;
         }
       }
 
-      gridEl.innerHTML = metricsList.map(({ ch, m }) => {
+      gridEl.innerHTML = metricsList.map(({ ch, m }, idx) => {
         const col = map3dColorMode === 'SUBJECT' ? (m.strengthPct > 0 ? m.subjectColor : themePal.zero) : m.strengthColor;
         const heightPx = m.strengthPct > 0 ? Math.max(14, Math.round((m.strengthPct / 100) * 116)) : 2;
         const isZero = m.strengthPct === 0;
         const isSel = ch.id === map3dSelectedChId;
         const prefix = ch.subject === 'BIOLOGY' ? 'B' : (ch.subject === 'CHEMISTRY' ? 'C' : 'P');
+        const staggerMs = Math.min(720, idx * 11);
         const tip = `${ch.title} — ${m.strengthPct}% (${m.reasonTag}) • Tests: ${m.testCount}, Right: ${m.correct}, Wrong: ${m.wrong}`;
         return `
-          <div class="map3d-cell ${isZero ? 'is-zero' : ''} ${isSel ? 'is-selected' : ''}" data-m3d-ch="${escapeHtml(ch.id)}" style="--tw-h:${heightPx}px; --tw-col:${col}; --tw-txt:${m.topTextColor}; --tw-zero-bg:${m.zeroBg};" onclick="selectChapter3DMapTower('${escapeHtml(ch.id)}')" title="${escapeHtml(tip)}">
+          <div class="map3d-cell ${isZero ? 'is-zero' : ''} ${isSel ? 'is-selected' : ''}" data-m3d-ch="${escapeHtml(ch.id)}" style="--tw-h:${heightPx}px; --tw-col:${col}; --tw-txt:${m.topTextColor}; --tw-zero-bg:${m.zeroBg}; --tw-delay:${staggerMs}ms;" onclick="selectChapter3DMapTower('${escapeHtml(ch.id)}')" title="${escapeHtml(tip)}">
             <div class="map3d-base-tile"></div>
             <div class="map3d-tower">
               <div class="m3d-face m3d-top">
@@ -31533,7 +31934,12 @@
         });
       }
       const ch = getChapterById(chId);
-      if (ch) renderChapter3DMapInspector(ch, computeChapterStrengthMetrics(ch));
+      if (ch) renderChapter3DMapInspector(ch, computeChapterStrengthMetrics(ch, map3dLastRelRange));
+
+      // Clicking any 2D tile while in flat 2D mode also triggers the smooth zoom-out & 3D bar rise!
+      if (map3dIs2DMode) {
+        triggerChapter3DMapRiseTo3D();
+      }
     };
 
     window.openChapter3DMapModal = function() {
@@ -31541,46 +31947,32 @@
       if (!modal) return;
       cancelChapter3DMapIntro();
       playSound('click');
+      modal.classList.add('active');
 
-      const board = document.getElementById('map3dSceneBoard');
       const reducedMotion = document.body.classList.contains('battery-saver-mode')
         || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-      if (board && !reducedMotion) {
-        // Start flat top-down (2D box grid view), then smoothly transit to default 3D angled view
-        board.classList.add('is-intro-snap');
-        map3dCamRx = 0;
-        map3dCamRz = 0;
-        map3dCamScale = 0.96;
-        modal.classList.add('active');
+      if (reducedMotion) {
+        const vp = document.getElementById('map3dViewport');
+        if (vp) vp.classList.remove('is-2d-flat-mode');
+        map3dIs2DMode = false;
         renderChapter3DMap();
-        void board.offsetWidth;
-
-        map3dIntroStartTimer = setTimeout(() => {
-          map3dIntroStartTimer = null;
-          if (!modal.classList.contains('active')) return;
-          board.classList.remove('is-intro-snap');
-          board.classList.add('is-intro-anim');
-          map3dCamRx = 54;
-          map3dCamRz = -30;
-          map3dCamScale = 0.94;
-          applyChapter3DMapCamera();
-          map3dIntroEndTimer = setTimeout(() => {
-            map3dIntroEndTimer = null;
-            board.classList.remove('is-intro-anim');
-          }, 1300);
-        }, 180);
-      } else {
+        const { fit3DScale } = computeMap3DAutoScales();
         map3dCamRx = 54;
         map3dCamRz = -30;
-        map3dCamScale = 0.94;
-        modal.classList.add('active');
-        renderChapter3DMap();
+        map3dCamScale = fit3DScale;
+        applyChapter3DMapCamera();
+        syncChapter3DMapModeUI();
+      } else {
+        // Open directly in true flat zoomed-in 2D tiles mode; click zooms out & rises into 3D!
+        enterChapter3DMap2DFlatStage();
       }
     };
 
     window.closeChapter3DMapModal = function() {
       cancelChapter3DMapIntro();
+      const vp = document.getElementById('map3dViewport');
+      if (vp) vp.classList.remove('is-2d-flat-mode');
       const modal = document.getElementById('chapter3DMapModal');
       if (modal) modal.classList.remove('active');
       const gridEl = document.getElementById('map3dGrid');
@@ -31641,6 +32033,12 @@
 
       vp.addEventListener('pointerdown', (e) => {
         if (e.target.closest('.map3d-cell')) return;
+        // Clicking anywhere on the viewport/board while in flat 2D tiles mode triggers Zoom-Out -> 3D Rise!
+        if (map3dIs2DMode) {
+          playSound('click');
+          triggerChapter3DMapRiseTo3D();
+          return;
+        }
         cancelChapter3DMapIntro();
         dragging = true;
         startX = e.clientX;
@@ -31896,8 +32294,15 @@
     const GEMINI_CHAT_STORAGE = 'neet2027_gemini_chat_v1';
     const GEMINI_EYE_POS_STORAGE = 'neet2027_gemini_eye_pos_v1';
 
+    const GEMINI_DEFAULT_MODEL = 'gemini-3.5-flash-lite';
+    const GEMINI_LEGACY_MODEL_MAP = {
+      'gemini-2.5-flash-lite': 'gemini-3.5-flash-lite',
+      'gemini-2.0-flash': 'gemini-3.5-flash-lite',
+      'gemini-2.0-flash-lite': 'gemini-3.5-flash-lite'
+    };
+
     let gemPrefs = {
-      model: 'gemini-2.5-flash-lite',
+      model: GEMINI_DEFAULT_MODEL,
       includeContext: true,
       autoSpeak: false
     };
@@ -31917,7 +32322,15 @@
         if (rawPrefs) {
           const p = JSON.parse(rawPrefs);
           if (p && typeof p === 'object') {
-            if (typeof p.model === 'string' && p.model.trim()) gemPrefs.model = p.model.trim();
+            if (typeof p.model === 'string' && p.model.trim()) {
+              const rawModel = p.model.trim();
+              if (GEMINI_LEGACY_MODEL_MAP[rawModel]) {
+                gemPrefs.model = GEMINI_LEGACY_MODEL_MAP[rawModel];
+                saveGeminiPrefs();
+              } else {
+                gemPrefs.model = rawModel;
+              }
+            }
             if (typeof p.includeContext === 'boolean') gemPrefs.includeContext = p.includeContext;
             if (typeof p.autoSpeak === 'boolean') gemPrefs.autoSpeak = p.autoSpeak;
           }
@@ -31969,7 +32382,8 @@
       const sel = document.getElementById('gemModelSelect');
       if (sel) {
         if (!Array.from(sel.options).some(o => o.value === gemPrefs.model)) {
-          gemPrefs.model = 'gemini-2.5-flash-lite';
+          gemPrefs.model = GEMINI_DEFAULT_MODEL;
+          saveGeminiPrefs();
         }
         sel.value = gemPrefs.model;
       }
@@ -32281,7 +32695,7 @@
         const res = await fetch(url, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: 'Reply with OK' }] }], generationConfig: { maxOutputTokens: 8 } })
+          body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: 'Reply with OK' }] }] })
         });
         const data = await res.json();
         if (!res.ok) throw new Error((data && data.error && data.error.message) || `HTTP ${res.status}`);
@@ -32295,7 +32709,7 @@
     };
 
     window.onGeminiModelChange = function(modelVal) {
-      gemPrefs.model = modelVal || 'gemini-2.5-flash-lite';
+      gemPrefs.model = modelVal || GEMINI_DEFAULT_MODEL;
       saveGeminiPrefs();
       playSound('click');
       syncGeminiControlsUI();
@@ -33073,11 +33487,14 @@
           currentParts.push({ inlineData: { mimeType: attachedAud.mimeType, data: attachedAud.base64 } });
         }
 
+        const isGemini35 = /^gemini-3\.5/i.test(gemPrefs.model);
         const payload = {
           systemInstruction: { parts: [{ text: sysParts.join('\n') }] },
-          contents: priorTurns.concat([{ role: 'user', parts: currentParts }]),
-          generationConfig: { temperature: 0.65, maxOutputTokens: 1400 }
+          contents: priorTurns.concat([{ role: 'user', parts: currentParts }])
         };
+        if (!isGemini35) {
+          payload.generationConfig = { maxOutputTokens: 1400 };
+        }
 
         const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(gemPrefs.model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
         const res = await fetch(endpoint, {
@@ -33116,7 +33533,12 @@
         }
       } catch (err) {
         const idx = gemChatHistory.findIndex(m => m.id === thinkingId);
-        const errText = `⚠️ **Gemini Request Failed:** ${err.message || 'Unknown error'}\n\n- Check your API key in **⚙️ API** or switch model to **⚡ 2.5 Flash-Lite** if rate-limited.`;
+        const rawErrMsg = (err && err.message) ? err.message : 'Unknown error';
+        const isModelErr = /no longer available|not found|404|unsupported/i.test(rawErrMsg);
+        const errHint = isModelErr
+          ? '- Switch the model dropdown in the chat header to **⚡ 3.5 Flash-Lite** (or **🧠 3.5 Flash**) and retry.'
+          : '- Check your API key in **⚙️ API** or switch model in the header dropdown (**⚡ 3.5 Flash-Lite** / **🧠 3.5 Flash**) if rate-limited.';
+        const errText = `⚠️ **Gemini Request Failed:** ${rawErrMsg}\n\n${errHint}`;
         const errMsg = { id: 'e-' + Date.now(), role: 'model', text: errText, ts: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) };
         if (idx !== -1) gemChatHistory[idx] = errMsg;
         else gemChatHistory.push(errMsg);
